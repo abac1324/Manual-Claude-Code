@@ -330,6 +330,37 @@ body.side-init .sidebar{transition:none}
   .footer{padding:14px 14px 16px}
   .head,.hero{flex-direction:column}
 }
+/* ===== Estilo sobrio (Hugo, 10-dic-2026): esquinas casi rectas, sin sombras, iconos de línea y etiquetas como texto ===== */
+:root{--radius:4px;--shadow:none;--line:#dfe2e8}
+.btn,.btn.sm,.search,.alert,.prompt,.toast,.card,.appcard{border-radius:4px}
+code,kbd{border-radius:3px}
+.btn.pri,.toast{box-shadow:none}
+.btn:active,.appcard:active{transform:none}
+.nav{gap:1px}
+.nav a{border-radius:3px;font-weight:500;padding:8px 12px;gap:11px}
+.nav a.active{background:#dde1e9;color:var(--navy);font-weight:700;box-shadow:inset 3px 0 0 var(--navy)}
+.nav a.active .cnt{color:var(--muted)}
+.nav a .ti{font-size:16px;stroke-width:1.6}
+.nav .grp{padding-left:12px;color:var(--muted)}
+.appicon,.appicon.lg,.diff .appicon{width:auto;height:auto;flex:0 0 auto;background:none;color:var(--navy);border-radius:0;font-size:22px;display:inline-grid}
+.appicon .ti{stroke-width:1.5}
+.head .appicon,.hero .appicon{display:none}
+.head,.hero{border-bottom:1px solid var(--line);padding-bottom:18px}
+.hd{font-size:24px;font-weight:700}
+.pill,.pill.navy,.pill.warn,.pill.teal{background:none;padding:0;border-radius:0;font-weight:600;letter-spacing:0;color:var(--muted)}
+.pill.warn{color:var(--warn)}
+.head .pills .pill+.pill::before{content:"·";margin-right:5px;color:var(--faint)}
+.section-l{color:var(--navy);margin:28px 0 12px}
+.apps{gap:14px}
+.appcard{min-height:150px;padding:18px 20px;gap:10px;transition:border-color .15s}
+.appcard:hover{transform:none;box-shadow:none;border-color:var(--navy)}
+.appcard .an{font-weight:600}
+.appcard .ao{opacity:1}
+.alert{border:1px solid var(--line);border-left:3px solid var(--navy)}
+.alert.info{background:#fff;color:var(--text)}
+.alert.warn{border-left-color:var(--warn);background:#fffaf0}
+.steps li::before{border-radius:3px;background:none;border:1px solid var(--line);font-weight:700}
+::-webkit-scrollbar-thumb{border-radius:0}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -822,8 +853,8 @@ body.side-init .sidebar{transition:none}
   if(mqNarrow.addEventListener)mqNarrow.addEventListener('change',function(){document.body.classList.remove('side-open');paintMenuBtn()});
   paintMenuBtn();
   var F=[
-    {id:'por-que',g:'Empezar',ic:'sparkles',t:'Por qué Code',d:'Lo que cambia de verdad frente a Cowork y el chat normal.',l:'Intro',k:'chat cowork diferencia mejoras ventajas'},
-    {id:'primeros-pasos',g:'Empezar',ic:'rocket',t:'Primeros pasos',d:'Tu primera sesión en cinco minutos y los modos de permiso.',l:'Básico',k:'empezar abrir permisos plan auto'},
+    {id:'por-que',g:'Empezar',ic:'info',t:'Por qué Code',d:'Lo que cambia de verdad frente a Cowork y el chat normal.',l:'Intro',k:'chat cowork diferencia mejoras ventajas'},
+    {id:'primeros-pasos',g:'Empezar',ic:'list',t:'Primeros pasos',d:'Tu primera sesión en cinco minutos y los modos de permiso.',l:'Básico',k:'empezar abrir permisos plan auto'},
     {id:'carpetas',g:'Empezar',ic:'folder',t:'Cómo funcionan las carpetas',d:'Cada sesión está atada a una carpeta. Cómo abrir y añadir carpetas.',l:'Básico',k:'folder onedrive add-dir directorio'},
     {id:'claude-md',g:'Empezar',ic:'file',t:'CLAUDE.md compartido',d:'El contexto del proyecto vive en la carpeta y lo comparte todo el equipo.',l:'Clave',k:'memoria contexto equipo init memory'},
     {id:'migrar',g:'Empezar',ic:'arrow',t:'Pasar tus proyectos a Code',d:'Cómo llevar instrucciones, archivos y chats de un proyecto de Claude a una carpeta de Code.',l:'Básico',k:'migrar proyecto claude.ai pasar instrucciones conocimiento archivos chats exportar'},
